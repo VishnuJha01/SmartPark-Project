@@ -1,0 +1,20 @@
+{% extends "user_navbar.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow p-4">
+                <h3 class="mb-4 mt-2" style="text-align: center;font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;font-weight: bolder;">Profile</h3>
+                <hr>
+                <p><strong>User ID:</strong> {{ user.id }}</p>
+                <p><strong>Full Name:</strong> {{ user.full_name }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Address:</strong> {{ user.address }}</p>
+                <p><strong>Pin Code:</strong> {{ user.pin_code }}</p>
+                <hr>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

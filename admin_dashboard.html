@@ -1,0 +1,51 @@
+{% extends "admin_navbar.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white mb-3">
+                <div class="card-body">
+                    <h5>Total Lots</h5>
+                    <p><b>{{ total_lots|length }}</b></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-secondary text-white mb-3">
+                <div class="card-body">
+                    <h5>Total Spots</h5>
+                    <p><b>{{ total_spots|length }}</b></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white mb-3">
+                <div class="card-body">
+                    <h5>Available Spots</h5>
+                    <p><b>{{ available_spots|length }}</b></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white mb-3">
+                <div class="card-body">
+                    <h5>Occupied Spots</h5>
+                    <p><b>{{ occupied_spots|length }}</b></p>
+                </div>
+            </div>
+        </div>
+    </div>
+<hr>
+<br>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h4 style="font-family: 'Playfair Display', serif;">Spot Availability</h4>
+            <img src="{{ pie_chart_url }}" class="img-fluid" alt="Spot Availability Pie Chart">
+        </div>
+        <div class="col-md-6">
+            <h4 style="font-family: 'Playfair Display', serif;">Spots per Parking Lot</h4>
+            <img src="{{ bar_chart_url }}" class="img-fluid" alt="Spots per Lot Bar Chart">
+        </div>
+    </div>
+</div>
+{% endblock %}

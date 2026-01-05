@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Lot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/css/parking_lot.css">
+</head>
+
+<body>
+    <div class="card">
+        <div class="card-body">
+            <h3 class="mb-4 mt-2"
+                style="text-align: center;font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;font-weight: bolder; color: aliceblue;">
+                New Parking Lot</h3>
+            <form action="/addlot" method="post">
+                <div class="row">
+                    <div class="col">
+                        <label for="id" class="form-label">Id:</label>
+                        <input type="number" class="form-control" id="id" placeholder="Enter id" name="id" required>
+                    </div>
+                    <div class="col">
+                        <label for="name" class="form-label">Name:</label>
+                        <input type="name" class="form-control" id="name" placeholder="Enter name" name="name" required>
+                    </div>
+                </div>
+                <div class="col mt-2">
+                    <label for="address" class="form-label">Address:</label>
+                    <textarea class="form-control" rows="5" id="address" name="address"
+                        placeholder="Enter address"></textarea>
+                </div>
+                <div class="row mt-2">
+                    <div class="col">
+                        <label for="price" class="form-label">Price (₹)/Hrs:</label>
+                        <input type="number" class="form-control" id="price" placeholder="Enter price" name="price"
+                            required>
+                    </div>
+
+                    <div class="col">
+                        <label for="total_spots" class="form-label">Total Spots:</label>
+                        <input type="number" class="form-control" id="total_spots" placeholder="Enter total spots"
+                            name="total_spots" required>
+                    </div>
+                </div>
+                <div class="col mt-2">
+                    <label for="pincode" class="form-label">Pincode:</label>
+                    <input type="number" class="form-control" id="pincode" placeholder="Enter pincode" name="pincode"
+                        required>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3 mt-3" style="max-width: 320px; margin: auto;">
+                    <button class="btn btn-primary w-100">Save</button>
+                    <button class="btn btn-danger w-100" onclick="history.back()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

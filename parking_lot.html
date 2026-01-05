@@ -1,0 +1,60 @@
+{% extends "admin_navbar.html" %}
+
+{% block content %}
+
+<h4 class="mb-4 mt-2"
+    style="font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;font-weight: bolder;">Parking Lots</h4>
+
+<div class="card shadow p-4">
+    <div class="container mt-4">
+        <table class="table table-bordered table-hover text-center align-middle shadow-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th>Name</th>
+                    <th>Price/Hrs (₹)</th>
+                    <th>Address</th>
+                    <th>Status (A/O)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lot in lots %}
+                <tr>
+                    <td>{{ lot.name }}</td>
+                    <td>{{ lot.price }}</td>
+                    <td>{{ lot.address }}, {{ lot.pin_code }}</td>
+                    <td>
+                        {% for spot in lot.spots %}
+                        {% if spot.status == 'A' %}
+                        <p class="badge bg-success text-decoration-none">A</p>
+                        {% else %}
+                        <a href="{{ url_for('view_spot', id = spot.id) }}"
+                            class="badge bg-danger text-decoration-none">O</a>
+                        {% endif %}
+                        {% endfor %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('edit_lot', id=lot.id) }}"
+                            class="btn btn-outline-primary rounded-pill px-3 py-1">Edit</a>
+
+                        <form action="{{ url_for('delete_lot', id=lot.id) }}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-outline-danger rounded-pill px-3 py-1">Delete</button>
+                        </form>
+
+
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-muted">No parking lots found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <footer class="position-fixed bottom-0 start-50 mb-3">
+        <a href="/addlot" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow">+ Add Lot</a>
+    </footer>
+</div>
+{% endblock %}

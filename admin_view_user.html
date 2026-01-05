@@ -1,0 +1,34 @@
+{% extends "admin_navbar.html" %}
+
+{% block content %}
+
+<h4 class="mb-4 mt-2"
+    style="font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;font-weight: bolder;">Users</h4>
+<div class="card shadow p-4">
+    <table class="table table-bordered table-hover text-center align-middle shadow-sm">
+        <thead class="table-primary">
+            <tr>
+                <th>Email</th>
+                <th>Full Name</th>
+                <th>Address</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.email }}</td>
+                <td>{{ user.full_name }}</td>
+                <td>{{ user.address }}, {{ user.pin_code }}</td>
+
+                <td>
+                    <a href="{{ url_for('user_details', user_id=user.id) }}"
+                        class="btn btn-outline-primary rounded-pill px-3 py-1">See Details</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
